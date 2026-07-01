@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% set active_page = "scraper" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto py-12">
+    <div class="mb-8 text-center">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 text-primary mb-4">
+            <span class="material-symbols-outlined text-[32px]">cloud_sync</span>
+        </div>
+        <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight mb-2">Scraping Engine</h2>
+        <p class="text-on-surface-variant font-body-md">Configure and launch the e-commerce data extraction pipeline.</p>
+    </div>
+
+    <div class="glass-panel p-8 rounded-2xl border border-white/5 shadow-2xl relative overflow-hidden">
+        <!-- Glow effect -->
+        <div class="absolute -top-24 -right-24 w-48 h-48 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="mb-6 p-4 rounded-lg {% if category == 'success' %}bg-secondary/10 border border-secondary/20 text-secondary{% else %}bg-error/10 border border-error/20 text-error{% endif %} flex items-start gap-3">
+                    <span class="material-symbols-outlined text-[20px]">
+                        {% if category == 'success' %}check_circle{% else %}error{% endif %}
+                    </span>
+                    <span class="text-sm font-medium">{{ message }}</span>
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('scraper.run_scraper') }}" class="space-y-6">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <div>
+                <label for="url" class="block text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-2">Target URL</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">link</span>
+                    <input type="url" id="url" name="url" value="https://webscraper.io/test-sites/e-commerce/static" required
+                        class="w-full bg-surface-container-low border border-white/10 rounded-lg py-3 pl-12 pr-4 text-body-md focus:border-primary/50 focus:ring-1 focus:ring-primary/50 outline-none transition-all text-on-surface">
+                </div>
+                <p class="mt-2 text-[11px] text-on-surface-variant">Defaults to the WebScraper.io static test site.</p>
+            </div>
+
+            <div>
+                <label class="block text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-3">Categories to Scrape</label>
+                <div class="grid grid-cols-2 gap-3">
+                    {% for cat in categories %}
+                    <label class="flex items-center gap-3 p-3 rounded-lg border border-white/5 bg-surface-container-low/50 hover:bg-surface-container-low hover:border-primary/30 transition-all cursor-pointer group">
+                        <input type="checkbox" name="categories" value="{{ cat }}" checked
+                               class="w-5 h-5 rounded border-white/20 bg-surface text-primary focus:ring-primary/50 focus:ring-offset-0 focus:ring-offset-transparent cursor-pointer">
+                        <span class="text-body-md text-on-surface group-hover:text-primary transition-colors capitalize">{{ cat }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/5">
+                <button type="submit" class="w-full py-3 bg-primary text-on-primary-container font-bold rounded-lg hover:bg-primary/90 hover:shadow-[0_0_15px_rgba(173,198,255,0.3)] transition-all flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined">play_arrow</span>
+                    Initialize Extraction Sequence
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

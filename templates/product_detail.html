@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.title }}{% endblock %}
+
+{% block content %}
+<!-- ═══ Breadcrumb ═══ -->
+<div class="mb-6">
+    <a href="{{ url_for('products.product_list') }}" class="inline-flex items-center text-on-surface-variant hover:text-primary transition-colors text-body-md font-medium">
+        <span class="material-symbols-outlined text-[18px] mr-1">arrow_back</span>
+        Back to Products
+    </a>
+</div>
+
+<!-- ═══ Product Detail Grid ═══ -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+    <!-- Image -->
+    <div class="glass-panel rounded-2xl border border-white/5 shadow-2xl p-6 flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none"></div>
+        <img src="{{ product.image_url or '' }}" alt="{{ product.title }}" class="max-w-full h-auto max-h-[400px] object-contain rounded-xl relative z-10"
+             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 fill=%22%2364748b%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5z%22/%3E%3C/svg%3E'">
+    </div>
+
+    <!-- Info -->
+    <div class="flex flex-col justify-center">
+        <div class="flex items-center gap-3 mb-4">
+            <span class="px-3 py-1 bg-surface-container-high border border-white/10 rounded-full text-label-sm font-medium text-on-surface-variant uppercase tracking-wider">{{ product.category or 'Uncategorized' }}</span>
+            {% if product.brand %}
+                <span class="px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-label-sm font-bold text-primary">{{ product.brand }}</span>
+            {% endif %}
+        </div>
+
+        <h1 class="text-headline-lg font-headline-lg font-bold text-on-surface tracking-tight mb-4">{{ product.title }}</h1>
+
+        <div class="flex items-end gap-3 mb-4">
+            <span class="text-display-lg font-display-lg font-black text-primary">₹{{ "{:,.0f}".format(product.price) }}</span>
+            {% if product.original_price_usd %}
+                <span class="text-body-lg text-on-surface-variant/50 line-through mb-2">${{ "%.2f" | format(product.original_price_usd) }}</span>
+            {% endif %}
+        </div>
+
+        <!-- Rating -->
+        <div class="flex items-center gap-4 mb-8">
+            <div class="flex items-center text-[#ffc107]">
+                {% if product.rating %}
+                    {% for i in range(product.rating | int) %}
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+                    {% endfor %}
+                    {% for i in range(5 - product.rating | int) %}
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0">star</span>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            <span class="text-body-md text-on-surface-variant">
+                <span class="font-bold text-on-surface">{{ product.rating or 'N/A' }}</span> stars &middot; {{ product.reviews or 0 }} reviews
+            </span>
+        </div>
+
+        <!-- Description -->
+        {% if product.description %}
+            <div class="mb-8">
+                <h3 class="text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-2">Description</h3>
+                <p class="text-body-lg text-on-surface/80 leading-relaxed">{{ product.description }}</p>
+            </div>
+        {% endif %}
+
+        <!-- Metadata Table -->
+        <div class="glass-panel rounded-xl border border-white/5 overflow-hidden">
+            <table class="w-full text-left text-body-md">
+                <tbody class="divide-y divide-white/5">
+                    <tr>
+                        <th class="px-4 py-3 text-on-surface-variant font-medium bg-surface-container-low/50 w-1/3">Category</th>
+                        <td class="px-4 py-3 text-on-surface">{{ product.category or 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                        <th class="px-4 py-3 text-on-surface-variant font-medium bg-surface-container-low/50">Brand</th>
+                        <td class="px-4 py-3 text-on-surface">{{ product.brand or 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                        <th class="px-4 py-3 text-on-surface-variant font-medium bg-surface-container-low/50">Availability</th>
+                        <td class="px-4 py-3">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary/10 text-secondary text-sm font-medium border border-secondary/20">
+                                <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                                {{ product.availability or 'In Stock' }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="px-4 py-3 text-on-surface-variant font-medium bg-surface-container-low/50">Scraped</th>
+                        <td class="px-4 py-3 text-on-surface">{{ product.created_at[:10] if product.created_at else 'N/A' }}</td>
+                    </tr>
+                    {% if product.product_url %}
+                        <tr>
+                            <th class="px-4 py-3 text-on-surface-variant font-medium bg-surface-container-low/50">Source</th>
+                            <td class="px-4 py-3">
+                                <a href="{{ product.product_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-primary hover:text-primary-fixed-dim transition-colors">
+                                    View Original
+                                    <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Price History Chart ═══ -->
+{% if price_history and price_history | length > 0 %}
+    <div class="glass-panel p-6 rounded-2xl border border-white/5 shadow-xl mb-8">
+        <h3 class="text-headline-md font-headline-md font-bold text-on-surface mb-6 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">show_chart</span>
+            Price History
+        </h3>
+        <div class="h-64">
+            <canvas id="price-history-chart"></canvas>
+        </div>
+    </div>
+{% endif %}
+
+<!-- ═══ Related Products ═══ -->
+{% if related_products %}
+    <div class="mb-8">
+        <h2 class="text-headline-md font-headline-md font-bold text-on-surface mb-6 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">grid_view</span>
+            Related Products
+        </h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {% for rp in related_products %}
+                <a href="{{ url_for('products.product_detail', product_id=rp.id) }}" class="group glass-panel rounded-2xl border border-white/5 overflow-hidden hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-300">
+                    <div class="h-48 p-6 bg-surface-container-low/30 flex items-center justify-center relative overflow-hidden">
+                        <img src="{{ rp.image_url or '' }}" alt="{{ rp.title }}" class="max-w-full max-h-full object-contain mix-blend-screen group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 fill=%22%2364748b%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5z%22/%3E%3C/svg%3E'">
+                    </div>
+                    <div class="p-5 border-t border-white/5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-primary mb-2 block">{{ rp.category }}</span>
+                        <h3 class="text-on-surface font-semibold text-sm leading-snug mb-3 line-clamp-2 group-hover:text-primary transition-colors">{{ rp.title }}</h3>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="text-lg font-bold text-on-surface"><span class="text-on-surface-variant/60 text-sm">₹</span>{{ "{:,.0f}".format(rp.price) }}</span>
+                            <div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+    {% if price_history and price_history | length > 0 %}
+        const priceData = {{ price_history | tojson }};
+        if(typeof renderPriceHistoryChart === 'function') {
+            renderPriceHistoryChart('price-history-chart', priceData);
+        }
+    {% endif %}
+</script>
+{% endblock %}

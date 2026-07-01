@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% set active_page = "analytics" %}
+
+{% block content %}
+<!-- Hero Title -->
+<div class="flex justify-between items-end mb-8">
+    <div>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface">Intelligence Dashboard</h2>
+        <p class="text-on-surface-variant font-body-lg text-body-lg mt-1">Real-time market insights and predictive performance metrics.</p>
+    </div>
+</div>
+
+{% if stats.total_products > 0 %}
+<!-- Top Row: KPI Insight Panels -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    
+    <div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+        <div class="flex justify-between items-start mb-4">
+            <div class="p-2 rounded-lg bg-primary/10 text-primary">
+                <span class="material-symbols-outlined">inventory_2</span>
+            </div>
+        </div>
+        <p class="text-on-surface-variant text-label-sm uppercase tracking-wider">Total Products</p>
+        <h3 class="font-headline-md text-headline-md text-on-surface mt-1">{{ stats.total_products }}</h3>
+    </div>
+
+    <div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+        <div class="flex justify-between items-start mb-4">
+            <div class="p-2 rounded-lg bg-secondary-container/10 text-secondary-fixed-dim">
+                <span class="material-symbols-outlined">payments</span>
+            </div>
+        </div>
+        <p class="text-on-surface-variant text-label-sm uppercase tracking-wider">Average Price</p>
+        <h3 class="font-headline-md text-headline-md text-on-surface mt-1">₹{{ "{:,.0f}".format(stats.avg_price) }}</h3>
+    </div>
+
+    <div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+        <div class="flex justify-between items-start mb-4">
+            <div class="p-2 rounded-lg bg-tertiary/10 text-tertiary">
+                <span class="material-symbols-outlined">star</span>
+            </div>
+        </div>
+        <p class="text-on-surface-variant text-label-sm uppercase tracking-wider">Average Rating</p>
+        <div class="flex items-baseline gap-2 mt-1">
+            <h3 class="font-headline-md text-headline-md text-on-surface">{{ stats.avg_rating }}</h3>
+            <span class="text-on-surface-variant text-body-md">/ 5.0</span>
+        </div>
+    </div>
+    
+    <div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+        <div class="flex justify-between items-start mb-4">
+            <div class="p-2 rounded-lg bg-primary/10 text-primary">
+                <span class="material-symbols-outlined">chat</span>
+            </div>
+        </div>
+        <p class="text-on-surface-variant text-label-sm uppercase tracking-wider">Total Reviews</p>
+        <h3 class="font-headline-md text-headline-md text-on-surface mt-1">{{ "{:,}".format(stats.total_reviews) }}</h3>
+    </div>
+
+</div>
+
+<!-- Insights -->
+<div class="mb-8">
+    <h3 class="font-headline-md text-lg text-on-surface mb-4">Key Insights</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {% for insight in insights %}
+        <div class="glass-panel p-6 rounded-xl flex gap-4 items-start">
+            <div class="text-2xl mt-1">{{ insight.icon }}</div>
+            <div>
+                <h4 class="text-on-surface font-bold mb-1">{{ insight.title }}</h4>
+                <p class="text-on-surface-variant text-sm">{{ insight.description }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Charts Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+    <div class="glass-panel p-6 rounded-xl">
+        <h4 class="font-headline-md text-lg text-on-surface mb-4">Price Distribution</h4>
+        <div class="h-64 relative">
+            <canvas id="chart-price-dist"></canvas>
+        </div>
+    </div>
+    <div class="glass-panel p-6 rounded-xl">
+        <h4 class="font-headline-md text-lg text-on-surface mb-4">Rating Distribution</h4>
+        <div class="h-64 relative">
+            <canvas id="chart-rating-dist"></canvas>
+        </div>
+    </div>
+    <div class="glass-panel p-6 rounded-xl">
+        <h4 class="font-headline-md text-lg text-on-surface mb-4">Average Price by Category</h4>
+        <div class="h-64 relative">
+            <canvas id="chart-cat-price"></canvas>
+        </div>
+    </div>
+    <div class="glass-panel p-6 rounded-xl">
+        <h4 class="font-headline-md text-lg text-on-surface mb-4">Average Rating by Category</h4>
+        <div class="h-64 relative">
+            <canvas id="chart-cat-rating"></canvas>
+        </div>
+    </div>
+    <div class="glass-panel p-6 rounded-xl lg:col-span-2">
+        <h4 class="font-headline-md text-lg text-on-surface mb-4">Brand Comparison</h4>
+        <div class="h-[400px] relative">
+            <canvas id="chart-brand"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Top Products Tables -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+    <!-- Top Rated -->
+    <div class="glass-panel rounded-xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-white/5 bg-surface-container/50">
+            <h4 class="font-headline-md text-md text-on-surface">Top Rated</h4>
+        </div>
+        <table class="w-full text-left text-sm">
+            <tbody class="divide-y divide-white/5">
+                {% for p in top_rated %}
+                <tr class="hover:bg-white/5 transition-colors">
+                    <td class="px-6 py-3 text-on-surface">{{ p.title[:30] }}...</td>
+                    <td class="px-6 py-3 text-primary font-bold">{{ p.rating }} ★</td>
+                    <td class="px-6 py-3 text-right">₹{{ "{:,.0f}".format(p.price) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Highest Priced -->
+    <div class="glass-panel rounded-xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-white/5 bg-surface-container/50">
+            <h4 class="font-headline-md text-md text-on-surface">Highest Priced</h4>
+        </div>
+        <table class="w-full text-left text-sm">
+            <tbody class="divide-y divide-white/5">
+                {% for p in top_priced %}
+                <tr class="hover:bg-white/5 transition-colors">
+                    <td class="px-6 py-3 text-on-surface">{{ p.title[:30] }}...</td>
+                    <td class="px-6 py-3 text-primary font-bold">₹{{ "{:,.0f}".format(p.price) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Most Reviewed -->
+    <div class="glass-panel rounded-xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-white/5 bg-surface-container/50">
+            <h4 class="font-headline-md text-md text-on-surface">Most Reviewed</h4>
+        </div>
+        <table class="w-full text-left text-sm">
+            <tbody class="divide-y divide-white/5">
+                {% for p in most_reviewed %}
+                <tr class="hover:bg-white/5 transition-colors">
+                    <td class="px-6 py-3 text-on-surface">{{ p.title[:30] }}...</td>
+                    <td class="px-6 py-3 text-primary font-bold">{{ "{:,}".format(p.reviews) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% else %}
+<div class="glass-panel p-12 rounded-xl text-center">
+    <span class="material-symbols-outlined text-6xl text-on-surface-variant mb-4">bar_chart</span>
+    <h3 class="text-xl text-on-surface font-bold mb-2">No analytics data available</h3>
+    <p class="text-on-surface-variant mb-6">Scrape some products first to generate analytics and visualizations.</p>
+    <a href="{{ url_for('scraper.scrape_page') }}" class="px-6 py-3 bg-primary text-on-primary-container font-bold rounded-lg hover:bg-primary/90 transition-all inline-block">
+        Start Scraping
+    </a>
+</div>
+{% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    Chart.defaults.color = '#e2e2e8';
+    Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
+    Chart.defaults.font.family = 'Inter';
+</script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+
+{% if stats.total_products > 0 %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        loadChart('chart-price-dist', 'bar', '/analytics/chart-data/price_distribution', 'Price Distribution');
+        loadChart('chart-rating-dist', 'bar', '/analytics/chart-data/rating_distribution', 'Rating Distribution');
+        loadChart('chart-cat-price', 'horizontalBar', '/analytics/chart-data/category_prices', 'Avg Price by Category');
+        loadChart('chart-cat-rating', 'bar', '/analytics/chart-data/category_ratings', 'Avg Rating by Category');
+        loadChart('chart-brand', 'brandComparison', '/analytics/chart-data/brand_stats', 'Brand Comparison');
+    });
+</script>
+{% endif %}
+{% endblock %}

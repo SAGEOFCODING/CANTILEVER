@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environment
+.env
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Database
+*.sqlite
+*.sqlite3
+data/*.sqlite
+data/*.sqlite3
+instance/
+
+# Logs and Exports
+logs/
+exports/
+*.log
+
+# Coverage and Testing
+.coverage
+.pytest_cache/
+.mypy_cache/
+coverage_report.txt
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Raw design files
+analytics_intelligence.html
+dashboard_raw.html
+executive_dashboard.html
+export_center.html
+products_catalog.html
+search_experience.html

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{% block title %}ProductIntel Dashboard{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <style>
+        body {
+            background-color: #111318;
+            font-family: 'Inter', sans-serif;
+            color: #e2e2e8;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(30, 32, 36, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .metric-glow {
+            position: relative;
+            overflow: hidden;
+        }
+        .metric-glow::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(173, 198, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333539;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #414755;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#005bc1",
+                        "secondary-container": "#00f4fe",
+                        "on-secondary": "#003739",
+                        "on-surface-variant": "#c1c6d7",
+                        "primary-container": "#4b8eff",
+                        "surface-variant": "#333539",
+                        "on-primary-fixed": "#001a41",
+                        "surface-bright": "#37393e",
+                        "inverse-surface": "#e2e2e8",
+                        "primary-fixed-dim": "#adc6ff",
+                        "background": "#111318",
+                        "surface-container-highest": "#333539",
+                        "primary-fixed": "#d8e2ff",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#111318",
+                        "surface-dim": "#111318",
+                        "on-primary-container": "#00285c",
+                        "on-primary-fixed-variant": "#004493",
+                        "tertiary-container": "#cf5cff",
+                        "tertiary": "#ecb2ff",
+                        "tertiary-fixed": "#f8d8ff",
+                        "surface-container": "#1e2024",
+                        "surface-tint": "#adc6ff",
+                        "on-primary": "#002e69",
+                        "on-tertiary-fixed-variant": "#74009f",
+                        "on-secondary-fixed-variant": "#004f53",
+                        "outline-variant": "#414755",
+                        "on-surface": "#e2e2e8",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#63f7ff",
+                        "secondary": "#e6feff",
+                        "secondary-fixed-dim": "#00dce5",
+                        "surface-container-lowest": "#0c0e12",
+                        "on-tertiary": "#520071",
+                        "on-tertiary-container": "#480063",
+                        "on-secondary-fixed": "#002021",
+                        "surface-container-low": "#1a1c20",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#ecb2ff",
+                        "inverse-on-surface": "#2f3035",
+                        "on-background": "#e2e2e8",
+                        "outline": "#8b90a0",
+                        "surface-container-high": "#282a2e",
+                        "primary": "#adc6ff"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "mono-data": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "mono-data": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface">
+    <!-- SideNavBar -->
+    <aside class="fixed left-0 top-0 h-full flex flex-col h-screen w-64 border-r border-white/5 bg-surface-container/80 backdrop-blur-xl shadow-2xl z-50">
+        <div class="px-6 py-8">
+            <h1 class="font-headline-md text-headline-md font-bold text-primary">Intelligence Pro</h1>
+            <p class="text-on-surface-variant font-label-sm">E-com Analytics</p>
+        </div>
+        <nav class="flex-1 px-4 space-y-1">
+            <a class="flex items-center px-4 py-3 {% if active_page == 'dashboard' %}text-primary font-bold border-r-2 border-primary{% else %}text-on-surface-variant hover:text-on-surface hover:bg-white/5{% endif %} transition-all duration-200 active:scale-95 group" href="{{ url_for('home.index') }}">
+                <span class="material-symbols-outlined mr-3">dashboard</span>
+                <span class="font-body-md text-body-md">Dashboard</span>
+            </a>
+            <a class="flex items-center px-4 py-3 {% if active_page == 'products' %}text-primary font-bold border-r-2 border-primary{% else %}text-on-surface-variant hover:text-on-surface hover:bg-white/5{% endif %} transition-all duration-200 active:scale-95 group" href="{{ url_for('products.product_list') }}">
+                <span class="material-symbols-outlined mr-3">inventory_2</span>
+                <span class="font-body-md text-body-md">Products</span>
+            </a>
+            <a class="flex items-center px-4 py-3 {% if active_page == 'search' %}text-primary font-bold border-r-2 border-primary{% else %}text-on-surface-variant hover:text-on-surface hover:bg-white/5{% endif %} transition-all duration-200 active:scale-95 group" href="{{ url_for('search.search_page') }}">
+                <span class="material-symbols-outlined mr-3">search</span>
+                <span class="font-body-md text-body-md">Search</span>
+            </a>
+            <a class="flex items-center px-4 py-3 {% if active_page == 'analytics' %}text-primary font-bold border-r-2 border-primary{% else %}text-on-surface-variant hover:text-on-surface hover:bg-white/5{% endif %} transition-all duration-200 active:scale-95 group" href="{{ url_for('analytics.analytics_dashboard') }}">
+                <span class="material-symbols-outlined mr-3">analytics</span>
+                <span class="font-body-md text-body-md">Analytics</span>
+            </a>
+            <a class="flex items-center px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 active:scale-95" href="{{ url_for('export.export_csv') }}">
+                <span class="material-symbols-outlined mr-3">file_export</span>
+                <span class="font-body-md text-body-md">Export Data</span>
+            </a>
+            <a class="flex items-center px-4 py-3 {% if active_page == 'scraper' %}text-primary font-bold border-r-2 border-primary{% else %}text-on-surface-variant hover:text-on-surface hover:bg-white/5{% endif %} transition-all duration-200 active:scale-95 group" href="{{ url_for('scraper.scrape_page') }}">
+                <span class="material-symbols-outlined mr-3">settings</span>
+                <span class="font-body-md text-body-md">Scraper Setup</span>
+            </a>
+        </nav>
+        <div class="p-6">
+            <div class="flex items-center mb-6">
+                <div class="overflow-hidden">
+                    <p class="text-on-surface font-bold truncate">WebScraper Admin</p>
+                    <p class="text-on-surface-variant text-xs truncate">System User</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <!-- Main Content Shell -->
+    <main class="ml-64 min-h-screen flex flex-col">
+        <!-- TopNavBar -->
+        <header class="sticky top-0 z-40 flex justify-between items-center px-6 py-4 w-full h-16 bg-surface/60 backdrop-blur-lg border-b border-white/5">
+            <div class="flex items-center flex-1 max-w-xl group">
+                <form action="{{ url_for('search.search_page') }}" method="GET" class="relative w-full focus-within:ring-2 focus-within:ring-primary/20 rounded-lg transition-all m-0 p-0">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                    <input name="q" class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-on-surface focus:ring-0 placeholder:text-on-surface-variant/50" placeholder="Search analytics or products..." type="text"/>
+                </form>
+            </div>
+            <div class="flex items-center gap-4 ml-6">
+                <a href="{{ url_for('scraper.scrape_page') }}" class="px-4 py-1.5 bg-surface-container-high text-primary font-bold rounded-lg border border-primary/20 hover:bg-primary/10 transition-colors">
+                    Start Scrape
+                </a>
+            </div>
+        </header>
+        <!-- Canvas -->
+        <div class="flex-1 p-8">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</body>
+</html>

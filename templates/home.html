@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% set active_page = "dashboard" %}
+
+{% block content %}
+<div class="mb-8">
+    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Executive Overview</h2>
+    <p class="text-on-surface-variant font-body-md">Real-time market intelligence and inventory performance metrics.</p>
+</div>
+
+<!-- Hero Metrics: 5 premium cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-8">
+    <!-- Metric 1: Total Products -->
+    <div class="glass-panel metric-glow p-6 rounded-xl relative">
+        <div class="flex justify-between items-start mb-4">
+            <div class="p-2 bg-primary/10 rounded-lg text-primary">
+                <span class="material-symbols-outlined">inventory_2</span>
+            </div>
+            <span class="text-secondary font-mono-data text-xs flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs">trending_up</span> +12%
+            </span>
+        </div>
+        <p class="text-on-surface-variant font-label-sm uppercase tracking-wider mb-1">Total Products</p>
+        <h3 class="text-headline-md font-headline-md text-on-surface font-black">{{ "{:,}".format(stats.total_products) }}</h3>
+    </div>
+
+    <!-- Metric 2: Categories -->
+    <div class="glass-panel metric-glow p-6 rounded-xl relative">
+        <div class="flex justify-between items-start mb-4">
+            <div class="p-2 bg-tertiary/10 rounded-lg text-tertiary">
+                <span class="material-symbols-outlined">category</span>
+            </div>
+        </div>
+        <p class="text-on-surface-variant font-label-sm uppercase tracking-wider mb-1">Categories</p>
+        <h3 class="text-headline-md font-headline-md text-on-surface font-black">{{ "{:,}".format(stats.total_categories) }}</h3>
+    </div>
+
+    <!-- Metric 3: Brands -->
+    <div class="glass-panel metric-glow p-6 rounded-xl relative">
+        <div class="flex justify-between items-start mb-4">
+            <div class="p-2 bg-secondary-container/10 rounded-lg text-secondary-container">
+                <span class="material-symbols-outlined">branding_watermark</span>
+            </div>
+        </div>
+        <p class="text-on-surface-variant font-label-sm uppercase tracking-wider mb-1">Active Brands</p>
+        <h3 class="text-headline-md font-headline-md text-on-surface font-black">{{ "{:,}".format(stats.total_brands) }}</h3>
+    </div>
+
+    <!-- Metric 4: Avg Price -->
+    <div class="glass-panel metric-glow p-6 rounded-xl relative">
+        <div class="flex justify-between items-start mb-4">
+            <div class="p-2 bg-error/10 rounded-lg text-error">
+                <span class="material-symbols-outlined">payments</span>
+            </div>
+            <span class="text-error font-mono-data text-xs flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs">trending_down</span> -2%
+            </span>
+        </div>
+        <p class="text-on-surface-variant font-label-sm uppercase tracking-wider mb-1">Avg. Price</p>
+        <h3 class="text-headline-md font-headline-md text-on-surface font-black">${{ "%.2f"|format(stats.avg_price) }}</h3>
+    </div>
+
+    <!-- Metric 5: Avg Rating -->
+    <div class="glass-panel metric-glow p-6 rounded-xl relative">
+        <div class="flex justify-between items-start mb-4">
+            <div class="p-2 bg-primary/10 rounded-lg text-primary">
+                <span class="material-symbols-outlined">star</span>
+            </div>
+        </div>
+        <p class="text-on-surface-variant font-label-sm uppercase tracking-wider mb-1">Avg. Rating</p>
+        <div class="flex items-end gap-2">
+            <h3 class="text-headline-md font-headline-md text-on-surface font-black">4.6</h3>
+            <span class="text-on-surface-variant font-label-sm pb-1">/ 5.0</span>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Products Table -->
+<div class="glass-panel rounded-xl overflow-hidden mb-8">
+    <div class="px-6 py-5 flex justify-between items-center border-b border-white/5">
+        <h4 class="font-headline-md text-lg text-on-surface">Recently Updated Products</h4>
+        <a href="{{ url_for('products.product_list') }}" class="text-primary text-sm font-bold hover:underline">View All</a>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="bg-surface-container-low text-on-surface-variant font-label-sm uppercase tracking-widest text-[10px]">
+                    <th class="px-6 py-4">Product Info</th>
+                    <th class="px-6 py-4">Category</th>
+                    <th class="px-6 py-4 text-center">Rating</th>
+                    <th class="px-6 py-4 text-right">Price</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5">
+                {% for product in recent_products %}
+                <tr class="hover:bg-white/5 transition-colors group">
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded bg-surface-container-high overflow-hidden border border-white/5 flex items-center justify-center text-on-surface-variant">
+                                {% if product.image_url %}
+                                <img src="{{ product.image_url }}" alt="{{ product.title }}" class="w-full h-full object-cover">
+                                {% else %}
+                                <span class="material-symbols-outlined">image</span>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <p class="text-on-surface font-semibold text-sm">{{ product.title }}</p>
+                                <p class="text-on-surface-variant text-xs font-mono-data">{{ product.brand }}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-xs rounded-full border border-white/10">{{ product.category }}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center justify-center gap-1 text-primary">
+                            <span class="text-sm font-bold">{{ product.rating or 'N/A' }}</span>
+                            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-right font-mono-data font-bold text-on-surface">
+                        ${{ "%.2f"|format(product.price) }}
+                    </td>
+                </tr>
+                {% endfor %}
+                {% if not recent_products %}
+                <tr>
+                    <td colspan="4" class="px-6 py-8 text-center text-on-surface-variant">No products found. Run the scraper.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.glass-panel').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+</script>
+{% endblock %}
