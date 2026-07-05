@@ -8,7 +8,7 @@
         <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">Products Catalog</h2>
         <p class="text-on-surface-variant font-body-md">Analyzing {{ products|length }} individual marketplace items</p>
     </div>
-    <a href="{{ url_for('export.export_csv') }}" class="flex items-center gap-2 px-8 py-2.5 bg-surface-container-high border border-white/5 rounded-lg text-secondary font-bold hover:bg-surface-container-highest transition-all active:scale-95">
+    <a href="{{ url_for('export.export_csv', category=request.args.get('category')) }}" class="flex items-center gap-2 px-8 py-2.5 bg-surface-container-high border border-white/5 rounded-lg text-secondary font-bold hover:bg-surface-container-highest transition-all active:scale-95">
         <span class="material-symbols-outlined text-[20px]">file_export</span>
         Export CSV
     </a>
