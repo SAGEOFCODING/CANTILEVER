@@ -92,7 +92,7 @@
             </thead>
             <tbody class="divide-y divide-white/5">
                 {% for product in recent_products %}
-                <tr class="hover:bg-white/5 transition-colors group">
+                <tr onclick="window.location.href='{{ url_for('products.product_detail', product_id=product.id) }}'" class="hover:bg-white/5 transition-colors group cursor-pointer">
                     <td class="px-6 py-4">
                         <div class="flex items-center gap-4">
                             <div class="w-12 h-12 rounded bg-surface-container-high overflow-hidden border border-white/5 flex items-center justify-center text-on-surface-variant">

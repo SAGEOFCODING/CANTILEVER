@@ -57,3 +57,10 @@ def test_product_detail_page(client):
     assert response.status_code == 200
     assert b"Detail Phone" in response.data
 
+def test_export_center_page(client):
+    response = client.get("/export")
+    assert response.status_code == 200
+    assert b"Export Center" in response.data
+    assert b"Export to CSV" in response.data
+    assert b"Export to Excel" in response.data
+

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% set active_page = "export" %}
+
+{% block title %}Export Center | ProductIntel{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8">
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Export Center</h2>
+        <p class="text-on-surface-variant font-body-md">Generate high-fidelity reports or raw data streams for your external analytical pipelines.</p>
+    </div>
+
+    <form method="GET" class="space-y-8">
+        <!-- Filter Panel -->
+        <div class="glass-panel p-6 rounded-xl border border-white/5 relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <h3 class="font-headline-md text-lg text-on-surface mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">filter_alt</span>
+                Export Filters (Optional)
+            </h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Category Select -->
+                <div>
+                    <label for="category" class="block text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-2">Category</label>
+                    <select id="category" name="category" class="w-full bg-surface-container-lowest border border-white/10 rounded-lg py-2 px-3 text-body-md focus:border-primary/50 outline-none cursor-pointer text-on-surface">
+                        <option value="">All Categories</option>
+                        {% for cat in categories %}
+                        <option value="{{ cat }}">{{ cat }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <!-- Brand Select -->
+                <div>
+                    <label for="brand" class="block text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-2">Brand</label>
+                    <select id="brand" name="brand" class="w-full bg-surface-container-lowest border border-white/10 rounded-lg py-2 px-3 text-body-md focus:border-primary/50 outline-none cursor-pointer text-on-surface">
+                        <option value="">All Brands</option>
+                        {% for br in brands %}
+                        <option value="{{ br }}">{{ br }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <!-- Min Price -->
+                <div>
+                    <label for="min_price" class="block text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-2">Min Price ({{ currency_symbol }})</label>
+                    <input type="number" id="min_price" name="min_price" placeholder="Min" class="w-full bg-surface-container-lowest border border-white/10 rounded-lg py-2 px-3 text-body-md focus:border-primary/50 outline-none text-on-surface" min="0">
+                </div>
+                
+                <!-- Max Price -->
+                <div>
+                    <label for="max_price" class="block text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-2">Max Price ({{ currency_symbol }})</label>
+                    <input type="number" id="max_price" name="max_price" placeholder="Max" class="w-full bg-surface-container-lowest border border-white/10 rounded-lg py-2 px-3 text-body-md focus:border-primary/50 outline-none text-on-surface" min="0">
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- CSV Card -->
+            <div class="glass-panel p-8 rounded-xl flex flex-col items-center text-center group relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-24 h-24 bg-primary/5 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500 text-primary">
+                    <span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 1;">description</span>
+                </div>
+                <h3 class="font-headline-md text-xl text-on-surface mb-2 font-bold">Export to CSV</h3>
+                <p class="text-body-md text-on-surface-variant mb-6 max-w-xs">
+                    Download raw inventory and performance metrics in a comma-separated format. Ideal for direct import into SQL databases or Python/R notebooks.
+                </p>
+                <button type="submit" formaction="{{ url_for('export.export_csv') }}" class="w-full py-3 bg-white/5 border border-white/10 rounded-lg font-bold text-on-surface flex items-center justify-center gap-2 hover:bg-primary hover:text-on-primary-container transition-all duration-300">
+                    <span class="material-symbols-outlined">download</span>
+                    Download CSV
+                </button>
+            </div>
+
+            <!-- Excel Card -->
+            <div class="glass-panel p-8 rounded-xl flex flex-col items-center text-center group relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-24 h-24 bg-secondary-container/5 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="w-20 h-20 rounded-2xl bg-secondary-container/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500 text-secondary-fixed-dim">
+                    <span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 1;">table_chart</span>
+                </div>
+                <h3 class="font-headline-md text-xl text-on-surface mb-2 font-bold">Export to Excel</h3>
+                <p class="text-body-md text-on-surface-variant mb-6 max-w-xs">
+                    A formatted workbook including raw products, price histories, and structural worksheets ready for Excel or Google Sheets.
+                </p>
+                <button type="submit" formaction="{{ url_for('export.export_excel') }}" class="w-full py-3 bg-white/5 border border-white/10 rounded-lg font-bold text-on-surface flex items-center justify-center gap-2 hover:bg-secondary-container hover:text-on-secondary transition-all duration-300">
+                    <span class="material-symbols-outlined">download</span>
+                    Download Excel Workbook
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

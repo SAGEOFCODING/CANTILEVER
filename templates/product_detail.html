@@ -148,15 +148,17 @@
         </div>
     </div>
 {% endif %}
-{% endblock %}
 
-{% block scripts %}
-<script>
-    {% if price_history and price_history | length > 0 %}
-        const priceData = {{ price_history | tojson }};
-        if(typeof renderPriceHistoryChart === 'function') {
-            renderPriceHistoryChart('price-history-chart', priceData);
-        }
-    {% endif %}
-</script>
+{% if price_history and price_history | length > 0 %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const priceData = {{ price_history | tojson }};
+            if(typeof renderPriceHistoryChart === 'function') {
+                renderPriceHistoryChart('price-history-chart', priceData);
+            }
+        });
+    </script>
+{% endif %}
 {% endblock %}

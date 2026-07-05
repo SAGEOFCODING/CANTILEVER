@@ -10,13 +10,28 @@ import logging
 from datetime import datetime
 
 import pandas as pd
-from flask import Blueprint, request, send_file
+from flask import Blueprint, request, send_file, render_template
 
 from database.repository import ProductRepository
 
 logger = logging.getLogger(__name__)
 
 export_bp = Blueprint("export", __name__)
+
+
+@export_bp.route("/export")
+def export_center():
+    """Render the export center page with filter options."""
+    categories = ProductRepository.get_categories()
+    brands = ProductRepository.get_brands()
+    price_range = ProductRepository.get_price_range()
+
+    return render_template(
+        "export.html",
+        categories=categories,
+        brands=brands,
+        price_range=price_range,
+    )
 
 
 def _get_filtered_data() -> pd.DataFrame:

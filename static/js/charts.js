@@ -107,8 +107,8 @@ function renderPriceHistoryChart(canvasId, data) {
     
     const ctx = canvas.getContext('2d');
     
-    // data is expected to be an array of {date: string, price: number}
-    const labels = data.map(d => d.date);
+    // data is expected to be an array of {recorded_at: string, price: number}
+    const labels = data.map(d => d.recorded_at ? d.recorded_at.substring(0, 10) : (d.date || ''));
     const values = data.map(d => d.price);
     
     new Chart(ctx, {
