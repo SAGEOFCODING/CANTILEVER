@@ -151,7 +151,7 @@ class WebScraperIOScraper(BaseScraper):
         brand = self._extract_brand(title)
 
         # ── Category (derived from URL path) ──────────────────────────
-        self._extract_category_from_url(product_url)
+        category = self._extract_category_from_url(product_url)
 
         # ── Build & Validate ──────────────────────────────────────────
         raw_data = {
@@ -161,7 +161,7 @@ class WebScraperIOScraper(BaseScraper):
             "rating": rating,
             "reviews": reviews,
             "description": description,
-            "category": "Other",  # Will be overwritten by scrape_selected_categories
+            "category": category,
             "brand": brand,
             "image_url": image_url,
             "product_url": product_url,

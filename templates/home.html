@@ -56,7 +56,7 @@
             </span>
         </div>
         <p class="text-on-surface-variant font-label-sm uppercase tracking-wider mb-1">Avg. Price</p>
-        <h3 class="text-headline-md font-headline-md text-on-surface font-black">${{ "%.2f"|format(stats.avg_price) }}</h3>
+        <h3 class="text-headline-md font-headline-md text-on-surface font-black">{{ currency_symbol }}{{ "{:,.2f}".format(stats.avg_price) }}</h3>
     </div>
 
     <!-- Metric 5: Avg Rating -->
@@ -68,7 +68,7 @@
         </div>
         <p class="text-on-surface-variant font-label-sm uppercase tracking-wider mb-1">Avg. Rating</p>
         <div class="flex items-end gap-2">
-            <h3 class="text-headline-md font-headline-md text-on-surface font-black">4.6</h3>
+            <h3 class="text-headline-md font-headline-md text-on-surface font-black">{{ stats.avg_rating or 'N/A' }}</h3>
             <span class="text-on-surface-variant font-label-sm pb-1">/ 5.0</span>
         </div>
     </div>
@@ -118,7 +118,7 @@
                         </div>
                     </td>
                     <td class="px-6 py-4 text-right font-mono-data font-bold text-on-surface">
-                        ${{ "%.2f"|format(product.price) }}
+                        {{ currency_symbol }}{{ "{:,.2f}".format(product.price) }}
                     </td>
                 </tr>
                 {% endfor %}

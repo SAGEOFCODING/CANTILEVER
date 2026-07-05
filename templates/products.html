@@ -24,7 +24,7 @@
                 <h3 class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-4">Category</h3>
                 <select name="category" class="w-full bg-surface-container-lowest border border-white/10 rounded-lg py-2 px-3 text-body-md focus:border-primary/50 outline-none appearance-none cursor-pointer">
                     <option value="">All Categories</option>
-                    {% for cat in unique_categories %}
+                    {% for cat in categories %}
                     <option value="{{ cat }}" {% if request.args.get('category') == cat %}selected{% endif %}>{{ cat }}</option>
                     {% endfor %}
                 </select>
@@ -63,7 +63,7 @@
                     <h4 class="font-headline-md text-body-lg font-bold text-on-surface group-hover:text-primary transition-colors mb-1 truncate" title="{{ product.title }}">{{ product.title }}</h4>
                     <p class="text-label-sm text-on-surface-variant mb-4 truncate">Brand: <span class="text-on-surface">{{ product.brand }}</span></p>
                     <div class="mt-auto flex justify-between items-end">
-                        <span class="font-mono-data text-headline-md text-primary">${{ "%.2f"|format(product.price) }}</span>
+                        <span class="font-mono-data text-headline-md text-primary">{{ currency_symbol }}{{ "{:,.2f}".format(product.price) }}</span>
                         <a href="{{ product.product_url }}" target="_blank" class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center border border-white/10 text-on-surface hover:bg-primary hover:text-on-primary-container transition-all">
                             <span class="material-symbols-outlined">open_in_new</span>
                         </a>

@@ -357,14 +357,6 @@ class ProductRepository:
                 "avg_price": round(r[2] or 0.0, 2),
                 "avg_rating": round(r[3] or 0.0, 1)
             } for r in rows]
-            rows = (
-                session.query(Product.category)
-                .filter(Product.category.isnot(None))
-                .distinct()
-                .order_by(Product.category.asc())
-                .all()
-            )
-            return [r[0] for r in rows]
 
     @staticmethod
     def get_brands() -> list[str]:

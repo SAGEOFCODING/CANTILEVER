@@ -155,11 +155,12 @@ def get_review_distribution() -> dict[str, Any]:
     if reviews.empty:
         return {"labels": [], "values": []}
 
-    # Create meaningful bins
-    bins = [0, 50, 100, 500, 1000, 5000, int(reviews.max()) + 1]
+    # Create meaningful bins (ensure monotonic increase when max reviews is small)
+    max_val = max(5001, int(reviews.max()) + 1)
+    bins = [0, 50, 100, 500, 1000, 5000, max_val]
     bin_labels = ["0–50", "51–100", "101–500", "501–1000", "1001–5000", "5000+"]
 
-    counts = pd.cut(reviews, bins=bins, labels=bin_labels, right=True)
+    counts = pd.cut(reviews, bins=bins, labels=bin_labels, right=True, include_lowest=True)
     hist = counts.value_counts().sort_index()
 
     return {"labels": hist.index.tolist(), "values": hist.values.tolist()}

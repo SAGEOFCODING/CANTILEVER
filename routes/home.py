@@ -18,9 +18,16 @@ def index():
     """Render the dashboard home page with aggregate statistics."""
     stats = get_dashboard_stats()
     recent_logs = ProductRepository.get_recent_scrape_logs(limit=5)
+    recent_products = ProductRepository.get_all_products(
+        page=1,
+        per_page=5,
+        sort_by="updated_at",
+        sort_order="desc",
+    )["products"]
 
     return render_template(
         "home.html",
         stats=stats,
         recent_logs=recent_logs,
+        recent_products=recent_products,
     )
