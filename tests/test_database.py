@@ -2,6 +2,7 @@ from database.models import Product
 from database.repository import ProductRepository
 from database.db import get_session
 
+
 def test_product_bulk_upsert(app):
     products = [
         {
@@ -21,17 +22,18 @@ def test_product_bulk_upsert(app):
     ]
     summary = ProductRepository.bulk_upsert(products)
     assert summary["added"] == 2
-    
+
     # Test update existing
     products[0]["price"] = 899.99
     summary2 = ProductRepository.bulk_upsert([products[0]])
     assert summary2["added"] == 0
     assert summary2["updated"] == 1
-    
+
     # Verify price history was recorded
     with get_session() as session:
         p = session.query(Product).filter_by(product_url="http://test.com/1").first()
         assert len(p.price_history) == 2  # One initial, one update
+
 
 def test_search_products(app):
     products = [
@@ -39,7 +41,7 @@ def test_search_products(app):
         {"title": "Blue Phone", "price": 150, "product_url": "http://test.com/b"}
     ]
     ProductRepository.bulk_upsert(products)
-    
+
     res = ProductRepository.search_products("Red")
     assert res["total"] == 1
     assert res["products"][0]["title"] == "Red Phone"

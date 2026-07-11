@@ -73,7 +73,7 @@ class ProductRepository:
         Returns the updated Product or None if not found.
         """
         with get_session() as session:
-            product = session.query(Product).get(product_id)
+            product = session.get(Product, product_id)
             if not product:
                 return None
 
@@ -160,7 +160,7 @@ class ProductRepository:
     def get_product_by_id(product_id: int) -> Optional[dict]:
         """Fetch a single product by ID. Returns dict or None."""
         with get_session() as session:
-            product = session.query(Product).get(product_id)
+            product = session.get(Product, product_id)
             return product.to_dict() if product else None
 
     @staticmethod
@@ -316,8 +316,10 @@ class ProductRepository:
                 func.min(Product.price).label("min_price"),
                 func.max(Product.price).label("max_price"),
                 func.count(Product.id).label("products_count")
-            ).filter(Product.category.isnot(None)).group_by(Product.category).order_by(func.avg(Product.price).desc()).all()
-            
+            ).filter(Product.category.isnot(None)).group_by(Product.category).order_by(
+                func.avg(Product.price).desc()
+            ).all()
+
             return [{
                 "category": r[0],
                 "avg_price": round(r[1] or 0.0, 2),
@@ -333,8 +335,10 @@ class ProductRepository:
                 Product.category,
                 func.avg(Product.rating).label("avg_rating"),
                 func.count(Product.id).label("rated_products")
-            ).filter(Product.category.isnot(None), Product.rating.isnot(None)).group_by(Product.category).order_by(func.avg(Product.rating).desc()).all()
-            
+            ).filter(
+                Product.category.isnot(None), Product.rating.isnot(None)
+            ).group_by(Product.category).order_by(func.avg(Product.rating).desc()).all()
+
             return [{
                 "category": r[0],
                 "avg_rating": round(r[1] or 0.0, 1),
@@ -349,8 +353,10 @@ class ProductRepository:
                 func.count(Product.id).label("product_count"),
                 func.avg(Product.price).label("avg_price"),
                 func.avg(Product.rating).label("avg_rating")
-            ).filter(Product.brand.isnot(None)).group_by(Product.brand).order_by(func.count(Product.id).desc()).limit(10).all()
-            
+            ).filter(Product.brand.isnot(None)).group_by(Product.brand).order_by(
+                func.count(Product.id).desc()
+            ).limit(10).all()
+
             return [{
                 "brand": r[0],
                 "product_count": r[1],
@@ -457,7 +463,7 @@ class ProductRepository:
     def get_related_products(product_id: int, limit: int = 4) -> list[dict]:
         """Fetch products in the same category, excluding the given product."""
         with get_session() as session:
-            product = session.query(Product).get(product_id)
+            product = session.get(Product, product_id)
             if not product:
                 return []
 
@@ -495,7 +501,7 @@ class ProductRepository:
     ) -> None:
         """Update a scrape log with results."""
         with get_session() as session:
-            log = session.query(ScrapeLog).get(log_id)
+            log = session.get(ScrapeLog, log_id)
             if log:
                 log.status = status
                 log.products_found = products_found

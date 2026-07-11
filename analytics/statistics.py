@@ -96,7 +96,7 @@ def get_price_distribution() -> dict[str, Any]:
 
     # Create 10 evenly-spaced bins
     counts, bin_edges = pd.cut(prices, bins=10, retbins=True)
-    hist = prices.groupby(counts).count()
+    hist = prices.groupby(counts, observed=False).count()
 
     labels = [
         f"₹{int(bin_edges[i]):,}–₹{int(bin_edges[i + 1]):,}"
