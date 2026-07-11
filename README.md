@@ -6,6 +6,14 @@ Built with **Python**, **Flask**, **SQLAlchemy**, **BeautifulSoup**, **Pandas**,
 
 ---
 
+## ✨ Recent Updates
+
+- **Dependencies & Deprecations:** Fully updated data access layer to use the SQLAlchemy 2.0 native API (`session.get()`). Handled Pandas FutureWarnings for categorical grouping (`observed=False`).
+- **Code Quality:** Configured tests to run cleanly in-memory. Fixed all PEP8 violations and trailing whitespaces across the codebase using `flake8` and `autopep8`.
+- **Testing:** 100% pass rate in the pytest suite with absolutely zero warnings!
+
+---
+
 ## ✨ Features
 
 ### 🔍 Web Scraping Engine
